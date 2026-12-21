@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Inspect and remove private metadata from JPEG, PNG and WebP files locally in your browser. Free, with no account or uploads."
+    />
+    <link rel="icon" type="image/png" href="./duck.png" />
+    <title>MetaClean · DuckGuard Security</title>
+    <script type="module" crossorigin src="./assets/index-D9_ec4dO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-lrtvMSPz.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand" dir="ltr" aria-label="MetaClean">
+        <img src="./duck.png" width="312" height="255" alt="" />
+        <span>Meta<span>Clean</span></span>
+      </div>
+      <div class="tools">
+        <button id="language" aria-controls="picker" aria-haspopup="dialog" aria-expanded="false">
+          <i data-icon="globe"></i><span id="current-language"></span><i data-icon="down"></i>
+        </button>
+        <div class="separator"></div>
+        <button id="theme" class="icon-button"></button>
+        <button id="help" class="icon-button" data-label="help" aria-haspopup="dialog">
+          <i data-icon="help"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="badge"><i data-icon="check"></i><span data-copy="badge"></span></p>
+        <h1></h1>
+      </div>
+      <div class="cards">
+        <section class="card source" aria-labelledby="source-heading">
+          <header class="card-head">
+            <h2 id="source-heading"><i data-icon="image"></i><span data-copy="yourImage"></span></h2>
+            <button id="paste"><i data-icon="paste"></i><span data-copy="paste"></span></button>
+            <button id="clear" class="icon-button" data-label="clear" disabled>
+              <i data-icon="clear"></i>
+            </button>
+          </header>
+          <div class="image-area">
+            <button id="drop" type="button" aria-describedby="types">
+              <span class="photo-art" aria-hidden="true">
+                <i data-icon="image"></i><i data-icon="upload"></i>
+              </span>
+              <strong data-copy="drop"></strong>
+              <span data-copy="browse"></span>
+              <span id="types" dir="ltr">JPG · JPEG · PNG · WebP <span>25 MiB</span></span>
+            </button>
+            <div class="preview" hidden>
+              <img id="photo" alt="" hidden />
+              <div id="placeholder"></div>
+              <div id="batch" hidden>
+                <button id="previous" class="icon-button" data-label="previous">
+                  <i data-icon="back"></i>
+                </button>
+                <button id="queue" aria-expanded="false" aria-controls="files" aria-haspopup="dialog">
+                  <i data-icon="images"></i><span id="position" dir="ltr"></span><i data-icon="down"></i>
+                </button>
+                <button id="next" class="icon-button" data-label="next"><i data-icon="next"></i></button>
+              </div>
+            </div>
+            <div id="file-info" hidden><bdi id="filename"></bdi><span id="filesize"></span></div>
+          </div>
+          <footer class="actions">
+            <button id="choose"><i data-icon="upload"></i><span data-copy="choose"></span></button>
+            <button id="remove" class="primary" disabled><i data-icon="erase"></i><span></span></button>
+          </footer>
+        </section>
+        <section class="card results" aria-labelledby="metadata-heading">
+          <header class="card-head">
+            <h2 id="metadata-heading"><i data-icon="shield"></i><span data-copy="metadata"></span></h2>
+            <span id="progress" hidden></span>
+          </header>
+          <div id="report"></div>
+          <footer id="result-footer"></footer>
+        </section>
+      </div>
+      <p class="local"><i data-icon="lock"></i><span data-copy="local"></span></p>
+    </main>
+    <input
+      id="input"
+      type="file"
+      accept=".jpeg,.jpg,.png,.webp,image/jpeg,image/png,image/webp"
+      multiple
+      hidden
+    />
+    <div id="drag" hidden><i data-icon="upload"></i><strong data-copy="drop"></strong></div>
+    <div class="sr-only" aria-live="polite" id="announcement"></div>
+    <div id="toast" role="alert" hidden>
+      <i data-icon="info"></i><span></span
+      ><button class="icon-button" data-label="close"><i data-icon="close"></i></button>
+    </div>
+    <dialog id="picker" aria-labelledby="language-title">
+      <div class="dialog-title">
+        <h2 id="language-title" data-copy="language"></h2>
+        <button class="icon-button" data-close data-label="close"><i data-icon="close"></i></button>
+      </div>
+      <label class="search"
+        ><i data-icon="search"></i
+        ><input id="query" type="search" data-label="search" autocomplete="off" spellcheck="false" autofocus
+      /></label>
+      <div class="scrollable" id="choices"></div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="help-title">
+      <div class="dialog-title">
+        <h2 id="help-title" data-copy="helpTitle"></h2>
+        <button class="icon-button" data-close data-label="close"><i data-icon="close"></i></button>
+      </div>
+      <p><i data-icon="lock"></i><span data-copy="helpLocal"></span></p>
+      <p><i data-icon="image"></i><span data-copy="limits"></span></p>
+      <p><i data-icon="shield"></i><span data-copy="helpQuality"></span></p>
+      <p><i data-icon="eye"></i><span data-copy="helpVisible"></span></p>
+      <small dir="ltr">MetaClean · DuckGuard Security</small>
+    </dialog>
+    <dialog id="files" aria-labelledby="files-title">
+      <div class="dialog-title">
+        <h2 id="files-title" data-copy="yourImage"></h2>
+        <button class="icon-button" data-close data-label="close"><i data-icon="close"></i></button>
+      </div>
+      <div class="scrollable" id="file-list"></div>
+      <button id="clear-all"><i data-icon="clear"></i><span data-copy="clearAll"></span></button>
+    </dialog>
+  </body>
+</html>
